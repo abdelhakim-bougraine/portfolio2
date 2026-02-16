@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Professional Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #020617; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gold-glow {
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- أنيميشن التماوج العام --- */
+        @keyframes waveFloating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* كلاس التماوج */
+        .wave-effect {
+            animation: waveFloating 4s ease-in-out infinite;
+        }
+
+        /* الإطار الذهبي المشع للتعليم */
+        .glow-border {
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+        .glow-border:hover {
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+            border-color: #fbbf24;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 22px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .tech-badge:hover {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.05);
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: #475569;
+            margin-bottom: 1.2rem;
+            display: block;
+            font-weight: 800;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ca8a04, #fbbf24);
+            box-shadow: 0 0 10px #fbbf24;
+        }
+    </style>
+</head>
+<body class="spider-web animate-bg text-gray-200">
+
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
+            
+            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                AB.
+            </div>
+    
+            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
+                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
+                    
+                    <a href="index.html" class="nav-item-clean">
+                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
+                    </a>
+                    <a href="about.html" class="nav-item-clean">
+                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
+                    </a>
+                    <a href="education.html" class="nav-item-clean">
+                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
+                    </a>
+                    <a href="experience.html" class="nav-item-clean">
+                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
+                    </a>
+    
+                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
+                        <a href="project.html" class="nav-item-clean">
+                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
+                        </a>
+                        <a href="contact.html" class="nav-item-clean">
+                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="hidden lg:block">
+                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="mt-28 max-w-2xl mx-auto space-y-20">
+
+        <section class="glass-card bg-gradient-to-br from-slate-900 to-black relative">
+            <div class="absolute -top-1 -left-1 w-10 h-10 border-t-2 border-l-2 border-yellow-500/50 rounded-tl-3xl"></div>
+            <span class="section-label">The Mission</span>
+            <p class="text-2xl font-bold leading-tight tracking-tight italic">
+                Architecting <span class="gold-glow">Next-Level</span> Digital Experiences by fusing clean code with analytical marketing.
+            </p>
+        </section>
+
+        <section class="space-y-6">
+            <span class="section-label">Educational Pathway</span>
+            <div class="flex flex-col md:flex-row gap-4 items-stretch">
+                <div class="wave-effect flex-1">
+                    <div class="glass-card glow-border h-full flex flex-col justify-center">
+                        <h3 class="text-xs font-black uppercase tracking-tight text-yellow-500">Full Stack Web Development</h3>
+                        <p class="text-[10px] text-gray-400 mt-2 leading-relaxed text-white font-bold">JADARA Foundation</p>
+                    </div>
+                </div>
+                <div class="wave-effect flex-1" style="animation-delay: 0.5s;">
+                    <div class="glass-card glow-border h-full flex flex-col justify-center">
+                        <h3 class="text-xs font-black uppercase tracking-tight text-yellow-500">Marketing Analysis (DTS)</h3>
+                        <p class="text-[10px] text-gray-400 mt-2 leading-relaxed text-white font-bold">IFIAG Vocational School</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <span class="section-label">Technical Arsenal</span>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="wave-effect tech-badge" style="animation-delay: 0.1s;"><i class="fab fa-react text-cyan-400 text-2xl"></i><span class="text-[8px] font-black mt-2">REACT</span></div>
+                <div class="wave-effect tech-badge" style="animation-delay: 0.2s;"><i class="fas fa-bolt text-white text-2xl"></i><span class="text-[8px] font-black mt-2">NEXT.JS</span></div>
+                <div class="wave-effect tech-badge" style="animation-delay: 0.3s;"><i class="fab fa-node-js text-green-500 text-2xl"></i><span class="text-[8px] font-black mt-2">NODE.JS</span></div>
+                <div class="wave-effect tech-badge" style="animation-delay: 0.4s;"><i class="fas fa-wind text-teal-400 text-2xl"></i><span class="text-[8px] font-black mt-2">TAILWIND</span></div>
+                <div class="wave-effect tech-badge" style="animation-delay: 0.5s;"><i class="fab fa-js text-yellow-400 text-2xl"></i><span class="text-[8px] font-black mt-2">JS ES6</span></div>
+                <div class="wave-effect tech-badge" style="animation-delay: 0.6s;"><i class="fab fa-github text-gray-400 text-2xl"></i><span class="text-[8px] font-black mt-2">GITHUB</span></div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <span class="section-label">Productivity Suite</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="wave-effect glass-card flex flex-col items-center p-4" style="animation-delay: 0.2s;">
+                    <i class="fas fa-file-excel text-green-500 text-xl mb-2"></i>
+                    <span class="text-[8px] font-black tracking-widest uppercase">Excel</span>
+                </div>
+                <div class="wave-effect glass-card flex flex-col items-center p-4" style="animation-delay: 0.4s;">
+                    <i class="fas fa-file-word text-blue-500 text-xl mb-2"></i>
+                    <span class="text-[8px] font-black tracking-widest uppercase">Word</span>
+                </div>
+                <div class="wave-effect glass-card flex flex-col items-center p-4" style="animation-delay: 0.6s;">
+                    <i class="fas fa-file-powerpoint text-orange-500 text-xl mb-2"></i>
+                    <span class="text-[8px] font-black tracking-widest uppercase">PPT</span>
+                </div>
+                <div class="wave-effect glass-card flex flex-col items-center p-4" style="animation-delay: 0.8s;">
+                    <i class="fas fa-image text-blue-400 text-xl mb-2"></i>
+                    <span class="text-[8px] font-black tracking-widest uppercase">Photoshop</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card space-y-6">
+            <span class="section-label">Performance Metrics</span>
+            <div class="space-y-5">
+                <div class="space-y-2">
+                    <div class="flex justify-between text-[10px] font-black uppercase tracking-tighter"><span>Creative Strategy</span><span>100%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between text-[10px] font-black uppercase tracking-tighter"><span>Adaptive Logic</span><span>91%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 91%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pt-6">
+            <a href="contact.html" class="block w-full py-5 rounded-3xl bg-white text-black text-center font-black text-[11px] uppercase tracking-[0.5em] shadow-[0_10px_30px_rgba(255,255,255,0.1)] hover:bg-yellow-500 transition-all active:scale-95">
+                Build Together
+            </a>
+        </div>
+    </main>
+
+    <footer class="mt-20 py-10 text-center opacity-30">
+        <p class="text-[8px] tracking-[1.5em] uppercase font-bold">ABDELHAKIM &copy; 2026</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

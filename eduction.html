@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | Abdelhakim Bougraine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #020617; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gold-glow {
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            transition: all 0.4s ease;
+        }
+
+        .nav-glow { 
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5); 
+            box-shadow: 0 4px 15px -5px rgba(212, 175, 55, 0.4); 
+        }
+
+        /* أنيميشن التماوج */
+        @keyframes waveFloating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .wave-effect {
+            animation: waveFloating 4s ease-in-out infinite;
+        }
+
+        /* خط التايملاين */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #fbbf24, transparent);
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line { left: 50%; transform: translateX(-50%); }
+        }
+
+        .glow-dot {
+            position: absolute;
+            left: 11px;
+            width: 20px;
+            height: 20px;
+            background: #fbbf24;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #fbbf24;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .glow-dot { left: 50%; transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="spider-web animate-bg text-gray-200">
+
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
+            
+            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                AB.
+            </div>
+    
+            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
+                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
+                    
+                    <a href="index.html" class="nav-item-clean">
+                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
+                    </a>
+                    <a href="about.html" class="nav-item-clean">
+                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
+                    </a>
+                    <a href="education.html" class="nav-item-clean">
+                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
+                    </a>
+                    <a href="experience.html" class="nav-item-clean">
+                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
+                    </a>
+    
+                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
+                        <a href="project.html" class="nav-item-clean">
+                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
+                        </a>
+                        <a href="contact.html" class="nav-item-clean">
+                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="hidden lg:block">
+                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-5xl mx-auto py-16 px-6">
+        <header class="text-center mb-20 wave-effect">
+            <h1 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter uppercase">My <span class="gold-glow">Pathway</span></h1>
+            <p class="text-gray-400 tracking-[0.3em] text-[10px] uppercase font-bold">L'excellence académique & formation technique</p>
+        </header>
+
+        <div class="relative">
+            <div class="timeline-line"></div>
+
+            <div class="relative mb-16 md:flex justify-between items-center w-full">
+                <div class="hidden md:block w-5/12"></div> <div class="glow-dot mt-6 md:mt-0"></div>
+                <div class="wave-effect md:w-5/12 ml-10 md:ml-0" style="animation-delay: 0.1s;">
+                    <div class="glass-card p-8 border-l-4 border-yellow-500 hover:scale-105">
+                        <span class="text-yellow-500 font-black text-xs tracking-widest uppercase">2024 - Présent</span>
+                        <h3 class="text-xl font-extrabold mt-2">Développement Web Full Stack</h3>
+                        <p class="text-white/80 font-semibold text-sm">Nouaceur Wings - JADARA Foundation</p>
+                        <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                            Formation intensive axée sur les technologies modernes (React, Node.js, Next.js) et l'architecture des applications web complexes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mb-16 md:flex justify-between items-center w-full flex-row-reverse">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="glow-dot mt-6 md:mt-0"></div>
+                <div class="wave-effect md:w-5/12 ml-10 md:ml-0" style="animation-delay: 0.4s;">
+                    <div class="glass-card p-8 border-r-4 border-yellow-600 hover:scale-105 text-left md:text-right">
+                        <span class="text-yellow-500 font-black text-xs tracking-widest uppercase">2021 - 2023</span>
+                        <h3 class="text-xl font-extrabold mt-2">Analyse Marketing (DTS)</h3>
+                        <p class="text-white/80 font-semibold text-sm">IFIAG Vocational School</p>
+                        <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                            Diplôme de Technicien Spécialisé. Expertise en analyse de marché, comportement du consommateur et stratégies digitales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative mb-16 md:flex justify-between items-center w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="glow-dot mt-6 md:mt-0"></div>
+                <div class="wave-effect md:w-5/12 ml-10 md:ml-0" style="animation-delay: 0.7s;">
+                    <div class="glass-card p-8 border-l-4 border-yellow-700 hover:scale-105">
+                        <span class="text-yellow-600 font-black text-xs tracking-widest uppercase">2020 - 2021</span>
+                        <h3 class="text-xl font-extrabold mt-2">Baccalauréat Sciences</h3>
+                        <p class="text-white/80 font-semibold text-sm">Lycée Qualifiant</p>
+                        <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                            Base scientifique solide ayant facilité la transition vers le développement logique et l'analyse de données.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-32 glass-card p-10 text-center wave-effect" style="animation-duration: 6s;">
+            <h2 class="text-2xl font-black italic uppercase mb-6">Compétences <span class="text-yellow-500">Clés</span></h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-5 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest">Logiciel & Algo</span>
+                <span class="px-5 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest">Data Analysis</span>
+                <span class="px-5 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest">Digital Strategy</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-10 py-10 text-center opacity-30">
+        <p class="text-[9px] tracking-[1em] uppercase font-bold">ABDELHAKIM &copy; 2026</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

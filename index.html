@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelhakim Bougraine | Prestige Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050a15; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* تأثير شبكة العنكبوت */
+        .spider-web {
+            background-image: radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.08) 1px, transparent 0);
+            background-size: 50px 50px;
+            background-attachment: fixed;
+        }
+
+        /* تأثير تنور وتطفي (Breathing Glow) للخلفية */
+        @keyframes goldBreath {
+            0%, 100% { opacity: 0.3; filter: blur(60px); }
+            50% { opacity: 0.7; filter: blur(90px); }
+        }
+        .glow-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: goldBreath 4s ease-in-out infinite;
+        }
+
+        /* توهج الصورة الدائرية */
+        .profile-glow {
+            box-shadow: 0 0 35px 5px rgba(212, 175, 55, 0.5);
+            border: 4px solid #d4af37;
+            animation: borderPulse 3s infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(212, 175, 55, 0.6); }
+        }
+
+        .animate-bg { animation: slowMove 30s linear infinite; }
+        @keyframes slowMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+    </style>
+</head>
+<body class="spider-web animate-bg text-gray-200">
+
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
+            
+            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                AB.
+            </div>
+    
+            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
+                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
+                    
+                    <a href="index.html" class="nav-item-clean">
+                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
+                    </a>
+                    <a href="about.html" class="nav-item-clean">
+                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
+                    </a>
+                    <a href="eduction.html" class="nav-item-clean">
+                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
+                    </a>
+                    <a href="experience.html" class="nav-item-clean">
+                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
+                    </a>
+    
+                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
+                        <a href="project.html" class="nav-item-clean">
+                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
+                        </a>
+                        <a href="contact.html" class="nav-item-clean">
+                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="hidden lg:block">
+                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <script>
+        // Had l-code bach t-khali l-link active mali t-cliki 3lih
+        const navLinks = document.querySelectorAll('.nav-item-clean');
+        
+        // N-chofo ina page hna fiha daba bach n-zido l-khat otomatiquiyan
+        const currentPath = window.location.pathname.split("/").pop();
+    
+        navLinks.forEach(link => {
+            // Ila l-href dyal l-link houwa l-page li hna fiha
+            if(link.getAttribute('href') === currentPath || (currentPath === "" && link.getAttribute('href') === "index.html")) {
+                link.classList.add('active-link');
+            }
+    
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active-link'));
+                this.classList.add('active-link');
+            });
+        });
+    </script>
+    
+    <style>
+        /* حيدنا الخط الذهبي اللي كان كايطلع فوق "About" */
+        .nav-link {
+            color: #94a3b8; /* لون رمادي هادئ */
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+    
+        .nav-link:hover {
+            color: #fbbf24; /* كايولي ذهبي غير فاش كتحط الماوس */
+        }
+    
+        /* كلاس خاص بالصفحة الحالية بلا خط ذهبي */
+        .active-page {
+            color: #ffffff !important;
+        }
+    
+        /* باش الصفحة ماتطلعش تحت النافبار */
+        body {
+            padding-top: 120px;
+        }
+        @media (min-width: 768px) {
+            body { padding-top: 90px; }
+        }
+    </style>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
+        <div class="glow-bg top-[-10%] right-[-10%]"></div>
+        <div class="glow-bg bottom-[-10%] left-[-10%]" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 text-center">
+            <div class="relative inline-block mb-10">
+                <div class="w-52 h-52 md:w-64 md:h-64 rounded-full overflow-hidden profile-glow mx-auto group ring-8 ring-yellow-500/10">
+                    <img src="src/WhatsApp Image 2025-12-31 at 10.58.37.jpeg" alt="Abdelhakim" class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-700">
+                </div>
+                <div class="absolute bottom-2 right-4 bg-yellow-500 text-slate-950 w-14 h-14 rounded-full flex items-center justify-center border-4 border-slate-950 shadow-xl">
+                    <i class="fas fa-medal text-xl"></i>
+                </div>
+            </div>
+
+            <h2 class="text-yellow-500 font-mono tracking-[0.5em] uppercase text-xs mb-5 font-bold">Expertise en Développement & Marketing</h2>
+            <h1 class="text-6xl md:text-8xl font-serif font-bold text-white mb-6 tracking-tight">
+                Abdelhakim <span class="text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-800">Bougraine</span>
+            </h1>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-12">
+                <span class="px-4 py-2 bg-slate-900/50 border border-yellow-600/30 rounded-lg flex items-center text-gray-300">
+                    <i class="fas fa-code text-yellow-500 mr-3"></i> Full Stack Dev
+                </span>
+                <span class="px-4 py-2 bg-slate-900/50 border border-yellow-600/30 rounded-lg flex items-center text-gray-300">
+                    <i class="fas fa-bullseye text-yellow-500 mr-3"></i> Marketing Analyst
+                </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="projet.html" class="group relative px-10 py-4 bg-yellow-500 text-slate-950 font-black rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-yellow-500/60 transition-all hover:-translate-y-1">
+                    <span class="relative z-10 flex items-center uppercase tracking-widest">
+                        <i class="fas fa-briefcase mr-3"></i> Mes Réalisations
+                    </span>
+                </a>
+                <a href="about.html" class="px-10 py-4 border-2 border-yellow-600/50 text-yellow-500 font-bold rounded-2xl hover:bg-yellow-600/10 transition-all backdrop-blur-md group">
+                    <i class="fas fa-lightbulb mr-3 group-hover:animate-pulse"></i> Découvrir mon profil
+                </a>
+            </div>
+
+            <div class="mt-20 flex justify-center space-x-10">
+                <a href="https://github.com/abdelhakim-bougraine" class="text-gray-500 hover:text-yellow-500 text-3xl transition-all transform hover:scale-125"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/abdelhakim-bougraine" class="text-gray-500 hover:text-yellow-500 text-3xl transition-all transform hover:scale-125"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:bougrane200@gmail.com" class="text-gray-500 hover:text-yellow-500 text-3xl transition-all transform hover:scale-125"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-yellow-600/10 bg-black/40 backdrop-blur-md">
+        <p class="text-xs tracking-[0.3em] text-gray-500 uppercase">
+            &copy; 2026 Designed by <span class="text-yellow-500">Abdelhakim</span> | Excellence Digital
+        </p>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+    
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                document.body.classList.toggle('overflow-hidden');
+            });
+        }
+    </script>
+       <script src="script.js"></script>
+</body>
+</html>

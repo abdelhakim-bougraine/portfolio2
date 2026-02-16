@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Abdelhakim Bougraine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #020617; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gold-glow {
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+        }
+
+        .nav-glow { 
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5); 
+            box-shadow: 0 4px 15px -5px rgba(212, 175, 55, 0.4); 
+        }
+
+        @keyframes waveFloating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .wave-effect {
+            animation: waveFloating 4s ease-in-out infinite;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 35px;
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #fbbf24;
+            transform: scale(1.02);
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #fbbf24;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #fbbf24;
+        }
+    </style>
+</head>
+<body class="spider-web animate-bg text-gray-200">
+
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
+            
+            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                AB.
+            </div>
+    
+            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
+                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
+                    
+                    <a href="index.html" class="nav-item-clean">
+                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
+                    </a>
+                    <a href="about.html" class="nav-item-clean">
+                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
+                    </a>
+                    <a href="education.html" class="nav-item-clean">
+                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
+                    </a>
+                    <a href="experience.html" class="nav-item-clean">
+                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
+                    </a>
+    
+                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
+                        <a href="project.html" class="nav-item-clean">
+                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
+                        </a>
+                        <a href="contact.html" class="nav-item-clean">
+                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="hidden lg:block">
+                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto py-16 px-6">
+        <header class="text-center mb-20 wave-effect">
+            <h1 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter uppercase">Professional <span class="gold-glow">Journey</span></h1>
+            <p class="text-gray-400 tracking-[0.4em] text-[10px] uppercase font-bold">Company background & field experience</p>
+        </header>
+
+        <div class="space-y-12">
+            
+            <div class="timeline-container wave-effect" style="animation-delay: 0.1s;">
+                <div class="timeline-dot"></div>
+                <div class="glass-card p-8 ml-6">
+                    <div class="flex flex-wrap justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-black uppercase italic tracking-tighter">Security & Surveillance Officer</h3>
+                            <p class="text-yellow-500 font-bold">Private Security Firm</p>
+                        </div>
+                        <span class="bg-white/5 border border-white/10 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-400">Aug 14, 2025 – Present</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed italic">
+                        Responsible for the security of premises and assets, demonstrating rigor, vigilance, and effective order management.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-container wave-effect" style="animation-delay: 0.3s;">
+                <div class="timeline-dot"></div>
+                <div class="glass-card p-8 ml-6">
+                    <div class="flex flex-wrap justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-black uppercase italic tracking-tighter">Sales Intern</h3>
+                            <p class="text-yellow-500 font-bold">ELECTROPLANET</p>
+                        </div>
+                        <span class="bg-white/5 border border-white/10 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-400">2023</span>
+                    </div>
+                    <ul class="grid md:grid-cols-2 gap-3 text-gray-300 text-xs">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500"></i> Sales Services</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500"></i> Merchandising & Signage</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500"></i> "Gold Set" & Seller Support</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-yellow-500"></i> Inventory In/Out Verification</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-container wave-effect" style="animation-delay: 0.5s;">
+                <div class="timeline-dot"></div>
+                <div class="glass-card p-8 ml-6">
+                    <div class="flex flex-wrap justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-black uppercase italic tracking-tighter">Digital Marketer</h3>
+                            <p class="text-yellow-500 font-bold">Forever Living Products</p>
+                        </div>
+                        <span class="bg-white/5 border border-white/10 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-400">Extra-Professional Exp.</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Product promotion and digital presence management, utilizing communication strategies to optimize marketing performance.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-20 grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 text-center wave-effect" style="animation-delay: 0.6s;">
+                <i class="fas fa-users text-yellow-500 text-2xl mb-3"></i>
+                <h4 class="text-xs font-black uppercase tracking-widest">Leadership</h4>
+                <div class="w-full bg-white/10 h-1 mt-3 rounded-full overflow-hidden">
+                    <div class="bg-yellow-500 h-full w-[100%]"></div>
+                </div>
+            </div>
+            <div class="glass-card p-6 text-center wave-effect" style="animation-delay: 0.7s;">
+                <i class="fas fa-brain text-yellow-500 text-2xl mb-3"></i>
+                <h4 class="text-xs font-black uppercase tracking-widest">Creativity</h4>
+                <div class="w-full bg-white/10 h-1 mt-3 rounded-full overflow-hidden">
+                    <div class="bg-yellow-500 h-full w-[100%]"></div>
+                </div>
+            </div>
+            <div class="glass-card p-6 text-center wave-effect" style="animation-delay: 0.8s;">
+                <i class="fas fa-handshake text-yellow-500 text-2xl mb-3"></i>
+                <h4 class="text-xs font-black uppercase tracking-widest">Negotiation</h4>
+                <div class="w-full bg-white/10 h-1 mt-3 rounded-full overflow-hidden">
+                    <div class="bg-yellow-500 h-full w-[100%]"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-10 text-center opacity-20">
+        <p class="text-[8px] tracking-[1.5em] uppercase font-bold">ABDELHAKIM &copy; 2026</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

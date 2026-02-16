@@ -21,12 +21,6 @@
             text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
         }
 
-        .nav-glow { 
-            border-bottom: 2px solid rgba(212, 175, 55, 0.5); 
-            box-shadow: 0 4px 15px -5px rgba(212, 175, 55, 0.4); 
-        }
-
-        /* أنيميشن التماوج */
         @keyframes waveFloating {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-12px); }
@@ -52,16 +46,27 @@
             box-shadow: 0 25px 50px -12px rgba(251, 191, 36, 0.2);
         }
 
-        .img-placeholder {
+        /* حاوية الصورة الجديدة */
+        .img-container {
             height: 220px;
-            background: linear-gradient(45deg, #0f172a, #1e293b);
-            display: flex;
-            align-items: center;
-            justify-content: center;
             position: relative;
+            overflow: hidden;
+            background: #0f172a;
         }
 
-        /* ستايل الـ QR Code المصغر فوق الصورة */
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* كتحافظ على أبعاد الصورة */
+            opacity: 0.6;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            opacity: 1;
+            transform: scale(1.1); /* تأثير الزووم عند المرور */
+        }
+
         .qr-stamp {
             position: absolute;
             top: 15px;
@@ -74,13 +79,7 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             z-index: 20;
             transition: 0.3s ease;
-            opacity: 0.8;
-        }
-
-        .project-card:hover .qr-stamp {
-            opacity: 1;
-            transform: scale(1.2) rotate(5deg);
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+            opacity: 0.9;
         }
 
         .tech-pill {
@@ -93,53 +92,46 @@
             text-transform: uppercase;
             color: #fbbf24;
         }
+
+        .nav-item-clean {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+        .nav-item-clean:hover { color: #eab308; }
+        .nav-active { color: #eab308 !important; }
     </style>
 </head>
-<body class="spider-web animate-bg text-gray-200">
+<body class="text-gray-200">
 
     <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
-            
-            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
-                AB.
+            <div class="w-full lg:w-auto flex justify-between items-center">
+                <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                    AB.
+                </div>
+                <button id="menu-toggle" class="lg:hidden text-yellow-500 focus:outline-none p-1">
+                    <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                </button>
             </div>
-    
-            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
+            <div id="nav-content" class="hidden lg:flex flex-col items-center gap-2 w-full lg:w-auto">
                 <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
-                    
-                    <a href="index.html" class="nav-item-clean">
-                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
-                    </a>
-                    <a href="about.html" class="nav-item-clean">
-                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
-                    </a>
-                    <a href="education.html" class="nav-item-clean">
-                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
-                    </a>
-                    <a href="experience.html" class="nav-item-clean">
-                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
-                    </a>
-    
-                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
-                        <a href="project.html" class="nav-item-clean">
-                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
-                        </a>
-                        <a href="contact.html" class="nav-item-clean">
-                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
-                        </a>
-                    </div>
+                    <a href="index.html" class="nav-item-clean">Home</a>
+                    <a href="about.html" class="nav-item-clean">About</a>
+                    <a href="education.html" class="nav-item-clean">Education</a>
+                    <a href="experience.html" class="nav-item-clean">Experience</a>
+                    <a href="project.html" class="nav-active font-bold">Projects</a>
+                    <a href="contact.html" class="nav-item-clean">Contact</a>
                 </div>
             </div>
-    
             <div class="hidden lg:block">
-                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                <a href="contact.html" class="bg-yellow-500 border border-yellow-500 text-black px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-transparent hover:text-yellow-500 transition-all">
                     Hire Me
                 </a>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto py-16 px-6">
+    <main class="max-w-6xl mx-auto py-32 px-6">
         <header class="text-center mb-20 wave-effect">
             <h1 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter uppercase text-white">My <span class="gold-glow">Portfolio</span></h1>
             <p class="text-gray-400 tracking-[0.4em] text-[10px] uppercase font-bold">Scannez pour plus de détails</p>
@@ -148,52 +140,52 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             
             <div class="project-card wave-effect" style="animation-delay: 0.1s;">
-                <div class="img-placeholder">
+                <div class="img-container">
                     <div class="qr-stamp">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://votre-projet-1.com" alt="QR">
+                        <img src="qr-code (2).png" alt="QR">
                     </div>
-                    <i class="fas fa-laptop-code text-white/10 text-6xl"></i>
+                    <img src="WhatsApp Image 2026-02-16 at 20.39.12.jpeg" alt="Voltigo1 Preview" class="project-img">
                 </div>
                 <div class="p-8">
                     <div class="flex gap-2 mb-4">
-                        <span class="tech-pill">Next.js</span>
-                        <span class="tech-pill">Firebase</span>
+                        <span class="tech-pill">html5</span>
+                        <span class="tech-pill">tailwind-css</span>
                     </div>
-                    <h3 class="text-xl font-black uppercase italic tracking-tighter">SaaS Application</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed mt-2">Une solution complète pour la gestion des workflows en entreprise.</p>
+                    <h3 class="text-xl font-black uppercase italic tracking-tighter">Voltigo1</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed mt-2">Voltigo1 is an online store that sells electronics, gadgets, and accessories.</p>
                 </div>
             </div>
 
             <div class="project-card wave-effect" style="animation-delay: 0.3s;">
-                <div class="img-placeholder">
+                <div class="img-container">
                     <div class="qr-stamp">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://votre-projet-2.com" alt="QR">
+                        <img src="qr-code (3).png" alt="QR">
                     </div>
-                    <i class="fas fa-bullhorn text-white/10 text-6xl"></i>
+                    <img src="WhatsApp Image 2026-02-16 at 20.42.21.jpeg" alt="PaLora Preview" class="project-img">
                 </div>
                 <div class="p-8">
                     <div class="flex gap-2 mb-4">
-                        <span class="tech-pill">Marketing</span>
-                        <span class="tech-pill">Ads</span>
+                        <span class="tech-pill">html</span>
+                        <span class="tech-pill">tailwind-css</span>
                     </div>
-                    <h3 class="text-xl font-black uppercase italic tracking-tighter">Ads Strategy</h3>
+                    <h3 class="text-xl font-black uppercase italic tracking-tighter">PaLora</h3>
                     <p class="text-gray-400 text-xs leading-relaxed mt-2">Optimisation de campagnes publicitaires avec un ROI de 300%.</p>
                 </div>
             </div>
 
             <div class="project-card wave-effect" style="animation-delay: 0.5s;">
-                <div class="img-placeholder">
+                <div class="img-container">
                     <div class="qr-stamp">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://votre-projet-3.com" alt="QR">
+                        <img src="https://png.pngtree.com/thumb_back/fh260/background/20230521/pngtree-an-hourglass-with-a-man-in-it-image_2665277.jpg" alt="QR">
                     </div>
-                    <i class="fas fa-mobile-alt text-white/10 text-6xl"></i>
+                    <img src="image.png" alt="Mobile App Preview" class="project-img">
                 </div>
                 <div class="p-8">
                     <div class="flex gap-2 mb-4">
                         <span class="tech-pill">React Native</span>
                     </div>
-                    <h3 class="text-xl font-black uppercase italic tracking-tighter">Mobile App</h3>
-                    <p class="text-gray-400 text-xs leading-relaxed mt-2">Application mobile intuitive pour le suivi des performances marketing.</p>
+                    <h3 class="text-xl font-black uppercase italic tracking-tighter">PaLora</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed mt-2">This project is my personal work — from idea to execution — and I have worked on it alone from start to finish</p>
                 </div>
             </div>
 
@@ -203,6 +195,17 @@
             <p class="text-[9px] tracking-[1em] text-gray-600 uppercase font-bold">Abdelhakim Bougraine &copy; 2026</p>
         </div>
     </main>
-    <script src="script.js"></script>
+
+    <script>
+        // Menu Toggle لخدمة الموبايل
+        const menuToggle = document.getElementById('menu-toggle');
+        const navContent = document.getElementById('nav-content');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navContent.classList.toggle('hidden');
+                navContent.classList.toggle('flex');
+            });
+        }
+    </script>
 </body>
 </html>

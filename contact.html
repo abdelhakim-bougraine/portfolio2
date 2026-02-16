@@ -9,12 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* إضافة الخلفية الغامقة هنا كاحتياط */
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #020617; /* Slate 950 */
+        }
+        
         .nav-glow { border-bottom: 2px solid rgba(212, 175, 55, 0.5); box-shadow: 0 4px 15px -5px rgba(212, 175, 55, 0.4); }
         
         .social-card {
-            background: rgba(26, 32, 44, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(30, 41, 59, 0.4); /* لون slate غامق شفاف */
+            border: 1px solid rgba(212, 175, 55, 0.1);
             backdrop-filter: blur(15px);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-decoration: none;
@@ -23,7 +28,8 @@
         .social-card:hover {
             transform: translateY(-15px) scale(1.02);
             border-color: #eab308;
-            box-shadow: 0 15px 35px rgba(234, 179, 8, 0.2);
+            box-shadow: 0 15px 35px rgba(234, 179, 8, 0.15);
+            background: rgba(30, 41, 59, 0.6);
         }
 
         .icon-box {
@@ -41,7 +47,6 @@
             transform: rotate(10deg);
         }
 
-        /* --- أنيميشن التماوج (Wave Effect) --- */
         @keyframes waveFloating {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-12px); }
@@ -50,55 +55,76 @@
         .wave-effect {
             animation: waveFloating 4s ease-in-out infinite;
         }
+
+        .nav-item-clean {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+        .nav-item-clean:hover {
+            color: #fbbf24;
+        }
     </style>
 </head>
-<body class="spider-web animate-bg text-gray-200">
+<body class="bg-slate-950 text-gray-200 min-h-screen">
 
     <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-md border-b border-yellow-600/20 py-3 px-4">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
-            
-            <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
-                AB.
+            <div class="w-full lg:w-auto flex justify-between items-center">
+                <div class="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 tracking-tighter">
+                    AB.
+                </div>
+                <button id="menu-toggle" class="lg:hidden text-yellow-500 focus:outline-none p-1">
+                    <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                </button>
             </div>
     
-            <div class="flex flex-col items-center gap-2 w-full lg:w-auto">
-                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
+            <div id="nav-content" class="hidden lg:flex flex-col items-center gap-2 w-full lg:w-auto">
+                <div id="nav-links-container" class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-[10px] font-black uppercase tracking-[0.15em]">
                     
-                    <a href="index.html" class="nav-item-clean">
-                        <i class="fas fa-home text-yellow-500/50 mr-1"></i> Home
-                    </a>
-                    <a href="about.html" class="nav-item-clean">
-                        <i class="fas fa-user text-yellow-500/50 mr-1"></i> About
-                    </a>
-                    <a href="education.html" class="nav-item-clean">
-                        <i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education
-                    </a>
-                    <a href="experience.html" class="nav-item-clean">
-                        <i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience
-                    </a>
+                    <a href="index.html" class="nav-item-clean"><i class="fas fa-home text-yellow-500/50 mr-1"></i> Home</a>
+                    <a href="about.html" class="nav-item-clean"><i class="fas fa-user text-yellow-500/50 mr-1"></i> About</a>
+                    <a href="education.html" class="nav-item-clean"><i class="fas fa-graduation-cap text-yellow-500/50 mr-1"></i> Education</a>
+                    <a href="experience.html" class="nav-item-clean"><i class="fas fa-briefcase text-yellow-500/50 mr-1"></i> Experience</a>
+                    <a href="project.html" class="nav-item-clean"><i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects</a>
+                    <a href="contact.html" class="nav-item-clean"><i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact</a>
     
-                    <div class="flex gap-x-6 w-full lg:w-auto justify-center mt-1 lg:mt-0">
-                        <a href="project.html" class="nav-item-clean">
-                            <i class="fas fa-code text-yellow-500/50 mr-1"></i> Projects
-                        </a>
-                        <a href="contact.html" class="nav-item-clean">
-                            <i class="fas fa-envelope text-yellow-500/50 mr-1"></i> Contact
-                        </a>
-                    </div>
                 </div>
             </div>
     
             <div class="hidden lg:block">
-                <a href="contact.html" class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-500 px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition-all">
+                <a href="contact.html" class="bg-yellow-500 border border-yellow-500 text-black px-4 py-1.5 rounded-full font-black text-[9px] uppercase tracking-widest hover:bg-transparent hover:text-yellow-500 transition-all">
                     Hire Me
                 </a>
             </div>
         </div>
     </nav>
-
-    <main class="max-w-5xl mx-auto py-16 px-6">
+    
+    <style>
+        /* الحالة العادية */
+        .nav-item-clean {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+    
+        /* فاش كدوز الفار (Hover) */
+        .nav-item-clean:hover {
+            color: #eab308;
+        }
+    
+        /* هاد الكلاس غنزيدوه بالـ JS للصفحة اللي أنت فيها */
+        .nav-active {
+            color: #eab308 !important;
+        }
+        .nav-active i {
+            color: #eab308 !important;
+        }
+    </style>
+    
+    <main class="max-w-5xl mx-auto pt-32 pb-16 px-6">
         <header class="text-center mb-16">
-            <h1 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter">CONNECT <span class="text-yellow-500">WITH ME</span></h1>
+            <h1 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter text-white">CONNECT <span class="text-yellow-500">WITH ME</span></h1>
             <p class="text-gray-400 tracking-[0.3em] text-[10px] uppercase font-bold">Cliquez sur une plateforme pour me joindre</p>
         </header>
 
@@ -108,7 +134,7 @@
                 <div class="icon-box bg-green-500/10 text-green-500 mb-4">
                     <i class="fab fa-whatsapp"></i>
                 </div>
-                <h3 class="font-bold text-xl">WhatsApp</h3>
+                <h3 class="font-bold text-xl text-white">WhatsApp</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">Discuter en direct</p>
             </a>
 
@@ -116,7 +142,7 @@
                 <div class="icon-box bg-blue-600/10 text-blue-500 mb-4">
                     <i class="fab fa-linkedin-in"></i>
                 </div>
-                <h3 class="font-bold text-xl">LinkedIn</h3>
+                <h3 class="font-bold text-xl text-white">LinkedIn</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">Profil Professionnel</p>
             </a>
 
@@ -124,7 +150,7 @@
                 <div class="icon-box bg-pink-600/10 text-pink-500 mb-4">
                     <i class="fab fa-instagram"></i>
                 </div>
-                <h3 class="font-bold text-xl">Instagram</h3>
+                <h3 class="font-bold text-xl text-white">Instagram</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">Suivez mes actualités</p>
             </a>
 
@@ -132,7 +158,7 @@
                 <div class="icon-box bg-gray-700/30 text-white mb-4">
                     <i class="fab fa-github"></i>
                 </div>
-                <h3 class="font-bold text-xl">GitHub</h3>
+                <h3 class="font-bold text-xl text-white">GitHub</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">Mes codes sources</p>
             </a>
 
@@ -140,7 +166,7 @@
                 <div class="icon-box bg-blue-800/10 text-blue-700 mb-4">
                     <i class="fab fa-facebook-f"></i>
                 </div>
-                <h3 class="font-bold text-xl">Facebook</h3>
+                <h3 class="font-bold text-xl text-white">Facebook</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">Réseau Social</p>
             </a>
 
@@ -148,7 +174,7 @@
                 <div class="icon-box bg-yellow-500/10 text-yellow-500 mb-4">
                     <i class="fas fa-envelope"></i>
                 </div>
-                <h3 class="font-bold text-xl">E-mail</h3>
+                <h3 class="font-bold text-xl text-white">E-mail</h3>
                 <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest font-semibold">bougrane200@gmail.com</p>
             </a>
 
@@ -161,8 +187,24 @@
     </main>
 
     <footer class="py-10 text-center opacity-30">
-        <p class="text-[9px] tracking-[1em] uppercase font-bold">ABDELHAKIM &copy; 2026</p>
+        <p class="text-[9px] tracking-[1em] uppercase font-bold text-white">ABDELHAKIM &copy; 2026</p>
     </footer>
-    <script src="script.js"></script>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navContent = document.getElementById('nav-content');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            navContent.classList.toggle('hidden');
+            navContent.classList.toggle('flex');
+            
+            if (navContent.classList.contains('hidden')) {
+                menuIcon.classList.replace('fa-times', 'fa-bars');
+            } else {
+                menuIcon.classList.replace('fa-bars', 'fa-times');
+            }
+        });
+    </script>
 </body>
 </html>
